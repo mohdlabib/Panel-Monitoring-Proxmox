@@ -1,0 +1,220 @@
+@import"https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap";
+
+/* Body and Container */
+body {
+    height: 100vh;
+    background-image: url("../bg.webp");
+    font-family: "Poppins", sans-serif;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    overflow: hidden;
+}
+
+.container-custom {
+    padding: 20px;
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Slide System */
+.slide {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 60px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s ease-in-out;
+    pointer-events: none;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+}
+
+/* Slide Indicators */
+.slide-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.2);
+}
+
+/* Card Styles */
+.card {
+    position: relative;
+    border: none;
+    background: hsla(0, 0%, 100%, 0.456);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.card-relay {
+    height: 120px;
+}
+
+.card-relay .avatar {
+    position: absolute;
+    width: 150px;
+    top: 0;
+    left: 60%;
+}
+
+.card-relay h6 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.card-relay .text-relay {
+    margin-left: 10px;
+}
+
+.card-relay .text-relay p {
+    margin-bottom: 4px;
+    font-size: 0.8rem;
+}
+
+/* Weather Card */
+.card-weather {
+    height: 140px;
+}
+
+.weather-header {
+    margin-bottom: 15px;
+}
+
+.weather-header h6 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin: 0;
+}
+
+.weather-location {
+    font-size: 0.75rem;
+    color: rgba(0, 0, 0, 0.6);
+    margin-top: 2px;
+}
+
+.weather-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weather-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.weather-icon {
+    font-size: 2.5rem;
+    color: #f39c12;
+}
+
+.weather-description {
+    font-size: 0.75rem;
+    text-align: center;
+    color: rgba(0, 0, 0, 0.7);
+    text-transform: capitalize;
+}
+
+.weather-right {
+    text-align: right;
+}
+
+.temperature-main {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #2c3e50;
+}
+
+.temperature-range {
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.6);
+    margin-top: 5px;
+}
+
+/* Switch Card */
+.card-saklar {
+    height: 260px;
+}
+
+.switch-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
+.switch-item ion-icon {
+    background-color: rgba(183, 170, 73, 0.901);
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.form-check {
+    margin: 0;
+}
+
+.form-check-label {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-left: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container-custom {
+        padding: 15px;
+    }
+
+    .slide {
+        top: 15px;
+        left: 15px;
+        right: 15px;
+        bottom: 50px;
+    }
+
+    .card-relay .avatar {
+        width: 120px;
+        left: 55%;
+    }
+
+    .weather-icon {
+        font-size: 2rem;
+    }
+
+    .temperature-main {
+        font-size: 2rem;
+    }
+}

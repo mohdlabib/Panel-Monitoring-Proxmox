@@ -1,0 +1,1020 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Mobile Landscape Only Design */
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    font-family: "Inter", sans-serif;
+    margin: 0;
+    overflow: hidden;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.container-custom {
+    padding: 8px;
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    max-width: 100vw;
+}
+
+/* Slide System */
+.slide {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 40px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+}
+
+/* Slide Indicators */
+.slide-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.indicator.active {
+    background-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Glass Card Styles */
+.card {
+    position: relative;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    margin-bottom: 8px;
+}
+
+.card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.card-relay {
+    height: 120px;
+}
+
+.card-relay .avatar {
+    position: absolute;
+    width: 150px;
+    top: 0;
+    left: 60%;
+}
+
+.card-relay h6 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-top: 2px;
+    color: #2c3e50;
+}
+
+.card-relay .text-relay {
+    margin-left: 10px;
+}
+
+.card-relay .text-relay p {
+    margin-bottom: 4px;
+    font-size: 0.8rem;
+    color: #34495e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-relay .text-relay ion-icon {
+    font-size: 1rem;
+    color: #3498db;
+}
+
+/* Weather Card */
+.card-weather {
+    height: 140px;
+}
+
+.weather-header {
+    margin-bottom: 15px;
+}
+
+.weather-header h6 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin: 0;
+    color: #2c3e50;
+}
+
+.weather-location {
+    font-size: 0.75rem;
+    color: rgba(0, 0, 0, 0.6);
+    margin-top: 2px;
+}
+
+.weather-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.weather-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 80px;
+}
+
+.weather-icon {
+    font-size: 3rem;
+    color: #f39c12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.weather-icon ion-icon {
+    font-size: 3rem;
+}
+
+.weather-description {
+    font-size: 0.75rem;
+    text-align: center;
+    color: rgba(0, 0, 0, 0.7);
+    text-transform: capitalize;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.weather-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.temperature-main {
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 0.9;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.temperature-range {
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.6);
+    font-weight: 500;
+}
+
+/* Switch Card */
+.card-saklar {
+    height: 260px;
+}
+
+.slide-2 .card-saklar {
+    height: 320px;
+}
+
+.switch-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.switch-item:last-child {
+    border-bottom: none;
+}
+
+.switch-item ion-icon {
+    background-color: rgba(183, 170, 73, 0.901);
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.form-check {
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.form-check-label {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-left: 10px;
+    color: #2c3e50;
+}
+
+.form-check-input {
+    margin: 0;
+}
+
+/* Slide 2 Styles */
+.slide-2 .card {
+    height: auto;
+    min-height: 200px;
+}
+
+.slide-2 .card-body {
+    padding: 30px;
+}
+
+.slide-2 h6 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.slide-2 p {
+    color: #7f8c8d;
+    font-size: 1rem;
+}
+
+/* Mobile Landscape Optimized */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .container-custom {
+        padding: 0;
+    }
+
+    .slide {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 30px;
+    }
+
+    .card {
+        border-radius: 0;
+        margin-bottom: 0;
+        border: none;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    /* Slide 1 - Modern Smart Control Panel */
+    #slide1 {
+        padding: 8px;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        bottom: 38px;
+    }
+
+    #slide1 .row {
+        height: 100%;
+        margin-left: -4px;
+        margin-right: -4px;
+        margin-bottom: 0;
+    }
+
+    #slide1 .col-6 {
+        padding-left: 4px;
+        padding-right: 4px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Left Column Cards */
+    #slide1 .col-6:first-child .card {
+        height: calc(50% - 4px);
+        border-radius: 14px;
+        margin-bottom: 8px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    #slide1 .col-6:first-child .card:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Right Column Card */
+    #slide1 .col-6:last-child .card {
+        height: 100%;
+        border-radius: 14px;
+        margin-bottom: 0;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Card Relay (Time) - Modern Layout */
+    #slide1 .card-relay {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    #slide1 .card-relay h6 {
+        font-size: 0.9rem;
+        margin: 0 0 12px 0;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #slide1 .card-relay h6 ion-icon {
+        font-size: 1rem;
+    }
+
+    #slide1 .card-relay .text-relay {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+    }
+
+    #slide1 .card-relay .text-relay p {
+        margin: 4px 0;
+        font-size: 1rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.95);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #slide1 .card-relay .text-relay p ion-icon {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    #slide1 .card-relay .avatar {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 60px;
+        height: 60px;
+        opacity: 0.4;
+        border-radius: 50%;
+    }
+
+    /* Weather Card - Modern Layout */
+    #slide1 .card-weather {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 16px;
+    }
+
+    #slide1 .card-weather .weather-header {
+        margin-bottom: 8px;
+    }
+
+    #slide1 .card-weather .weather-header h6 {
+        margin: 0;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+    }
+
+    #slide1 .card-weather .weather-location {
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 2px;
+    }
+
+    #slide1 .card-weather .weather-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 1;
+    }
+
+    #slide1 .weather-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #slide1 .weather-right {
+        text-align: right;
+    }
+
+    .weather-icon {
+        font-size: 2.2rem;
+        margin-bottom: 4px;
+    }
+
+    .weather-icon ion-icon {
+        font-size: 2.2rem;
+    }
+
+    .temperature-main {
+        font-size: 2rem;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    .weather-description {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.8);
+        text-align: center;
+        margin-top: 4px;
+    }
+
+    .temperature-range {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 4px;
+    }
+
+    /* Control Panel (Saklar) - Modern Layout */
+    #slide1 .card-saklar {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    #slide1 .card-saklar .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        gap: 32px;
+        padding: 0;
+    }
+
+    #slide1 .switch-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    #slide1 .switch-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    #slide1 .switch-item ion-icon {
+        font-size: 1.5rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    #slide1 .form-check {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+    }
+
+    #slide1 .form-check-input {
+        width: 2.5rem;
+        height: 1.25rem;
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+    }
+
+    #slide1 .form-check-input:checked {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+
+    #slide1 .form-check-input:focus {
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+
+    #slide1 .form-check-label {
+        font-size: 1rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+    }
+
+    /* Slide 2 - Keep normal spacing */
+    #slide2 {
+        padding: 8px;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        bottom: 38px;
+    }
+
+    #slide2 .card {
+        border-radius: 14px;
+        margin-bottom: 8px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    #slide2 .card-body {
+        padding: 12px;
+    }
+
+    .card-proxmox, .card-resources {
+        min-height: 100px;
+    }
+
+    .slide-indicators {
+        bottom: 8px;
+    }
+
+    .indicator {
+        width: 8px;
+        height: 8px;
+    }
+
+    /* Remove bottom margin from last card in slide 2 */
+    #slide2 .row:last-child .card {
+        margin-bottom: 0;
+    }
+
+    /* Slide 2 spacing */
+    #slide2 .col-12, #slide2 .col-6, #slide2 .col-4 {
+        padding-left: 4px;
+        padding-right: 4px;
+        margin-bottom: 0;
+    }
+
+    #slide2 .row {
+        margin-left: -4px;
+        margin-right: -4px;
+        margin-bottom: 8px;
+    }
+
+    #slide2 .row:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* Portrait mode warning (optional) */
+@media screen and (orientation: portrait) {
+    body::after {
+        content: "🔄 Please rotate your device to landscape mode for the best experience";
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.95);
+        color: white;
+        padding: 24px;
+        border-radius: 16px;
+        text-align: center;
+        z-index: 9999;
+        font-size: 1rem;
+        max-width: 85%;
+        font-weight: 500;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+
+    .container-custom {
+        filter: blur(8px);
+        pointer-events: none;
+    }
+}
+
+/* Touch and Swipe Enhancements */
+.container-custom {
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.slide {
+    will-change: transform, opacity;
+}
+
+/* Custom Scrollbar */
+.slide::-webkit-scrollbar,
+.nodes-list::-webkit-scrollbar,
+.vms-list::-webkit-scrollbar {
+    width: 3px;
+}
+
+.slide::-webkit-scrollbar-track,
+.nodes-list::-webkit-scrollbar-track,
+.vms-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.slide::-webkit-scrollbar-thumb,
+.nodes-list::-webkit-scrollbar-thumb,
+.vms-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+.slide::-webkit-scrollbar-thumb:hover,
+.nodes-list::-webkit-scrollbar-thumb:hover,
+.vms-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Smooth animations */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.card-body {
+    padding: 16px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card h6, .card h5, .card h4 {
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+}
+
+.card p, .card span, .card div {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Status animations */
+@keyframes statusPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.status-dot {
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+.status-dot.offline {
+    animation: none;
+    opacity: 0.7;
+}
+
+/* Loading Animation */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Weather Icon Colors */
+.weather-icon[data-weather="clear"] { color: #f39c12; }
+.weather-icon[data-weather="clouds"] { color: #95a5a6; }
+.weather-icon[data-weather="rain"] { color: #3498db; }
+.weather-icon[data-weather="thunderstorm"] { color: #9b59b6; }
+.weather-icon[data-weather="snow"] { color: #ecf0f1; }
+.weather-icon[data-weather="mist"] { color: #bdc3c7; }
+
+/* Proxmox Monitoring Styles */
+.card-proxmox, .card-resources, .card-vms {
+    height: auto;
+    min-height: 140px;
+}
+
+.card-vms {
+    height: 100%;
+}
+
+.proxmox-header, .vms-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.proxmox-header h6, .vms-header h6 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #28a745;
+    animation: pulse 2s infinite;
+}
+
+.status-dot.offline {
+    background: #dc3545;
+    animation: none;
+}
+
+.status-dot.warning {
+    background: #ffc107;
+}
+
+/* Nodes List */
+.nodes-list {
+    max-height: 80px;
+    overflow-y: auto;
+}
+
+.node-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.node-item:last-child {
+    border-bottom: none;
+}
+
+.node-info {
+    flex: 1;
+}
+
+.node-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.node-status {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 2px;
+}
+
+.node-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #28a745;
+}
+
+.node-indicator.offline {
+    background: #dc3545;
+}
+
+/* Resource Stats */
+.resource-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resource-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.resource-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    min-width: 35px;
+}
+
+.resource-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.resource-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #28a745, #20c997);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.resource-fill.high {
+    background: linear-gradient(90deg, #ffc107, #fd7e14);
+}
+
+.resource-fill.critical {
+    background: linear-gradient(90deg, #dc3545, #e74c3c);
+}
+
+.resource-value {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    min-width: 30px;
+    text-align: right;
+}
+
+/* VMs List */
+.vm-summary {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+.vms-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.vm-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.vm-item:last-child {
+    border-bottom: none;
+}
+
+.vm-info {
+    flex: 1;
+}
+
+.vm-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.vm-details {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 2px;
+}
+
+.vm-status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.vm-status.running {
+    color: #28a745;
+}
+
+.vm-status.stopped {
+    color: #dc3545;
+}
+
+.vm-status.paused {
+    color: #ffc107;
+}
+
+/* Switch Animations */
+.form-check-input:checked {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.switch-item {
+    transition: all 0.3s ease;
+}
+
+.switch-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transform: translateX(5px);
+}
+
+/* Card Hover Effects */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Icon Animations */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.switch-item ion-icon {
+    transition: all 0.3s ease;
+}
+
+.switch-item:hover ion-icon {
+    animation: rotate 0.5s ease-in-out;
+}
+
+/* Status Indicators */
+#connectionStatus {
+    color: #28a745;
+    font-weight: 500;
+}
+
+#batteryStatus {
+    color: #28a745;
+    font-weight: 500;
+}
+
+/* Responsive Improvements */
+@media (max-width: 576px) {
+    .card-saklar {
+        height: auto;
+        min-height: 200px;
+    }
+
+    .slide-2 .card-saklar {
+        height: auto;
+        min-height: 280px;
+    }
+
+    .switch-item {
+        padding: 10px 0;
+        margin-bottom: 15px;
+    }
+}
